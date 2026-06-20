@@ -1,0 +1,65 @@
+{
+  "id": "legal_pl.legal_act_update_detection",
+  "key": "legal_pl_legal_act_update_detection",
+  "name": "Legal Act Update Detection",
+  "version": "0.1.0",
+  "type": "workflow_template",
+  "category": "legal_pl_regulatory_updates",
+  "trigger": "legal_act.normalized_record_imported_or_refreshed",
+  "description": "Detect changed Polish legal act references and prepare human-reviewed regulatory update tasks.",
+  "configurationRefs": {
+    "connectors": "../connectors/legal-acts/connectors.json",
+    "normalizedLegalActSchema": "../connectors/legal-acts/normalized-legal-act.schema.json",
+    "referenceLibrary": "../references/legal-reference-library.json"
+  },
+  "steps": [
+    {
+      "id": "normalize_legal_act",
+      "sequence": 1,
+      "action": "validate_against_normalized_schema"
+    },
+    {
+      "id": "compare_identifier_and_checksum",
+      "sequence": 2,
+      "action": "detect_new_or_changed_reference"
+    },
+    {
+      "id": "create_regulation_update_reference",
+      "sequence": 3,
+      "action": "create_or_update_legal_reference",
+      "referenceType": "regulation_update"
+    },
+    {
+      "id": "find_impacted_matters_documents_workflows",
+      "sequence": 4,
+      "action": "query_reference_links"
+    },
+    {
+      "id": "create_review_task",
+      "sequence": 5,
+      "action": "create_task",
+      "responsibleRole": "legal_reviewer"
+    },
+    {
+      "id": "user_confirm_update",
+      "sequence": 6,
+      "action": "approval",
+      "humanReviewRequired": true
+    },
+    {
+      "id": "audit_update_detection",
+      "sequence": 7,
+      "action": "write_audit_trail"
+    }
+  ],
+  "outputs": {
+    "changedLegalReferenceDetected": true,
+    "reviewTaskCreated": true,
+    "impactedLinksCollected": true,
+    "auditTrailWritten": true
+  },
+  "_packLoader": {
+    "scan": false,
+    "reason": "Legal-PL skeleton artifact; validated by readiness gate and contract tests, not imported as runtime pack entity."
+  }
+}

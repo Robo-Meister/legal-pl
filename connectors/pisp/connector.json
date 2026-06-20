@@ -1,0 +1,56 @@
+{
+  "type": "legal_pl_connector_placeholder",
+  "version": "0.1.0",
+  "package": "legal-pl",
+  "provider": "Portal Informacyjny Sądów Powszechnych",
+  "shortName": "PISP",
+  "category": "court_information_portal",
+  "mode": "placeholder",
+  "status": "adapter_ready_no_live_integration",
+  "routeAlias": "legal_pl_pisp_import",
+  "description": "Safe connector placeholder for future normalized Polish Court Information Portal matter-event payloads. No scraping, credential handling, or live network access is implemented.",
+  "integrationAssumptions": {
+    "publicOpenApiConfirmed": false,
+    "scrapingImplemented": false,
+    "liveApiImplemented": false,
+    "credentialStorageImplemented": false,
+    "supportedFutureSources": [
+      "manual_import",
+      "partner_api",
+      "future_official_integration"
+    ],
+    "documentationNote": "Public OpenAPI for PISP is not confirmed. This adapter is prepared for manual import, partner API, or future official integration."
+  },
+  "normalizedPayloadSchema": "normalized-payload.schema.json",
+  "normalizedPayloadFields": [
+    "caseNumber",
+    "court",
+    "division",
+    "eventType",
+    "eventDate",
+    "documentType",
+    "documentName",
+    "documentDate",
+    "deliveryDate",
+    "deadline",
+    "sourceUrl",
+    "sourceExternalId",
+    "attachmentReference"
+  ],
+  "capabilities": [
+    "normalized_court_event_import_placeholder",
+    "manual_payload_mapping_placeholder",
+    "future_partner_or_official_adapter_boundary"
+  ],
+  "safety": {
+    "requiresHumanReviewBeforeLive": true,
+    "storesCredentials": false,
+    "sendsLiveExternalRequestsByDefault": false,
+    "forbidsScraping": true,
+    "notes": "No scraping or live PISP API calls are implemented. The placeholder only defines the adapter boundary and normalized payload contract."
+  },
+  "_packLoader": {
+    "scan": false,
+    "reason": "Legal-PL skeleton artifact; validated by readiness gate and contract tests, not imported as runtime pack entity."
+  }
+}

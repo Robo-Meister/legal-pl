@@ -1,0 +1,143 @@
+{
+  "id": "legal_pl.audit_standards",
+  "version": "0.1.0",
+  "type": "audit_compliance_config",
+  "description": "Audit standards required across Legal-PL workflows for legal office operations.",
+  "appliesTo": [
+    "workflows/manual-court-document-import.json",
+    "workflows/court-calendar-sync.json",
+    "workflows/legal-act-update-detection.json",
+    "workflows/matter-templates/polish-legal-matter-workflows.json",
+    "actions/legal-deadline-detection.json",
+    "connectors/pisp/connector.json",
+    "integrations/saos/manifest.json"
+  ],
+  "requiredAuditFields": [
+    {
+      "key": "documentUploadedBy",
+      "label": "Who uploaded document",
+      "requiredForEvents": [
+        "document_uploaded",
+        "court_document_received"
+      ]
+    },
+    {
+      "key": "deadlineConfirmedBy",
+      "label": "Who confirmed deadline",
+      "requiredForEvents": [
+        "deadline_candidate_confirmed",
+        "binding_deadline_created"
+      ]
+    },
+    {
+      "key": "matterStatusChangedBy",
+      "label": "Who changed matter status",
+      "requiredForEvents": [
+        "matter_status_changed",
+        "case_closed"
+      ]
+    },
+    {
+      "key": "documentSharedWithClientBy",
+      "label": "Who shared document with client",
+      "requiredForEvents": [
+        "document_shared_with_client",
+        "court_document_share_approved"
+      ]
+    },
+    {
+      "key": "aiExtractionResult",
+      "label": "AI extraction result",
+      "requiredForEvents": [
+        "ai_extraction_completed",
+        "deadline_candidate_detected"
+      ]
+    },
+    {
+      "key": "aiConfidence",
+      "label": "AI confidence",
+      "requiredForEvents": [
+        "ai_extraction_completed",
+        "deadline_candidate_detected"
+      ]
+    },
+    {
+      "key": "originalSource",
+      "label": "Original source",
+      "requiredForEvents": [
+        "document_uploaded",
+        "reference_imported",
+        "deadline_candidate_detected"
+      ]
+    },
+    {
+      "key": "confirmationTimestamp",
+      "label": "Confirmation timestamp",
+      "requiredForEvents": [
+        "deadline_candidate_confirmed",
+        "document_metadata_confirmed",
+        "ai_analysis_approved_for_sharing"
+      ]
+    },
+    {
+      "key": "rejectedSuggestions",
+      "label": "Rejected suggestions",
+      "requiredForEvents": [
+        "deadline_candidate_rejected",
+        "ai_suggestion_rejected"
+      ]
+    }
+  ],
+  "eventRequirements": {
+    "document_uploaded": [
+      "documentUploadedBy",
+      "originalSource",
+      "timestamp"
+    ],
+    "deadline_candidate_confirmed": [
+      "deadlineConfirmedBy",
+      "confirmationTimestamp",
+      "aiConfidence",
+      "originalSource"
+    ],
+    "matter_status_changed": [
+      "matterStatusChangedBy",
+      "previousStatus",
+      "newStatus",
+      "timestamp"
+    ],
+    "document_shared_with_client": [
+      "documentSharedWithClientBy",
+      "sharedDocumentId",
+      "clientId",
+      "confirmationTimestamp"
+    ],
+    "ai_extraction_completed": [
+      "aiExtractionResult",
+      "aiConfidence",
+      "originalSource",
+      "timestamp"
+    ],
+    "ai_suggestion_rejected": [
+      "rejectedSuggestions",
+      "rejectedBy",
+      "confirmationTimestamp"
+    ]
+  },
+  "retentionPolicy": {
+    "auditTrailImmutable": true,
+    "appendOnlyCorrections": true,
+    "preserveOriginalSourceMetadata": true
+  },
+  "safety": {
+    "allWorkflowChangesAudited": true,
+    "deadlineConfirmationAudited": true,
+    "clientSharingAudited": true,
+    "aiResultsAudited": true,
+    "rejectedSuggestionsAudited": true
+  },
+  "_packLoader": {
+    "scan": false,
+    "reason": "Legal-PL skeleton artifact; validated by readiness gate and contract tests, not imported as runtime pack entity."
+  }
+}

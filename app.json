@@ -1,0 +1,25 @@
+{
+  "type": "application",
+  "id": "legal-pl",
+  "name": "Legal-PL Law Office Package",
+  "description": "Application shell placeholder for the Legal-PL package skeleton. Business workflows, routes, entities, and automations are intentionally not implemented in this foundation package.",
+  "version": "0.1.0",
+  "countryCode": "PL",
+  "modules": [
+    "Legal",
+    "Documents",
+    "Calendar",
+    "BPM",
+    "CRM",
+    "Communication",
+    "AI"
+  ],
+  "categories": [
+    "legal",
+    "polish-law",
+    "law-office",
+    "matter-management"
+  ],
+  "status": "skeleton",
+  "businessLogicImplemented": false
+}

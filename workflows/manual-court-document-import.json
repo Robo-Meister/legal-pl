@@ -1,0 +1,220 @@
+{
+  "id": "legal_pl.manual_court_document_import",
+  "key": "legal_pl_manual_court_document_import",
+  "name": "Manual Court Document Import",
+  "version": "0.1.0",
+  "type": "workflow_template",
+  "category": "legal_pl",
+  "trigger": "legal_court_document.manual_import_requested",
+  "description": "Configurable semi-automatic intake workflow for manually importing court documents from Portal Informacyjny or another court source into a Legal-PL matter.",
+  "primaryEntity": "legal_case",
+  "documentEntity": "document",
+  "instantiationMode": "manual_or_template",
+  "requiresHumanReview": true,
+  "humanReviewRequired": true,
+  "sourceBoundaries": [
+    "Manual upload only; this workflow does not scrape Portal Informacyjny or any court source.",
+    "Uploaded documents may originate from Portal Informacyjny, e-delivery, email, scan, manual upload, court service, legacy system, or another lawful court source.",
+    "Public OpenAPI for PISP is not confirmed. Use the PISP connector placeholder only as a normalized adapter boundary."
+  ],
+  "configurationRefs": {
+    "fieldMappings": "../mappings/polish-court-matter-fields.json",
+    "pispNormalizedPayloadSchema": "../connectors/pisp/normalized-payload.schema.json",
+    "deadlineDetectionAction": "../actions/legal-deadline-detection.json",
+    "courtCalendarSyncWorkflow": "court-calendar-sync.json"
+  },
+  "statusFlow": [
+    "draft",
+    "case_selected",
+    "document_uploaded",
+    "extraction_pending",
+    "classification_pending",
+    "data_review_required",
+    "timeline_updated",
+    "tasks_scheduled",
+    "confirmed"
+  ],
+  "requiredInputs": [
+    "legalCaseSelectionOrCreation",
+    "documentFile",
+    "documentSource"
+  ],
+  "extractedFields": [
+    "case_number",
+    "court_name",
+    "client",
+    "opposing_party",
+    "delivery_date",
+    "deadlines",
+    "response_deadline"
+  ],
+  "steps": [
+    {
+      "id": "select_or_create_legal_case",
+      "sequence": 1,
+      "label": "Select or create Legal Case",
+      "ownerRole": "legal_user",
+      "action": "select_or_create_entity",
+      "entityType": "legal_case",
+      "required": true,
+      "nextStatus": "case_selected"
+    },
+    {
+      "id": "upload_court_document",
+      "sequence": 2,
+      "label": "Upload document from Portal Informacyjny or other court source",
+      "ownerRole": "legal_user",
+      "action": "upload_document",
+      "documentSourceOptions": [
+        "portal_informacyjny",
+        "e_delivery",
+        "email",
+        "scan",
+        "manual_upload",
+        "court_service",
+        "legacy_system",
+        "other"
+      ],
+      "required": true,
+      "nextStatus": "document_uploaded"
+    },
+    {
+      "id": "ocr_extract_text_if_needed",
+      "sequence": 3,
+      "label": "OCR extracts text if needed",
+      "ownerRole": "system",
+      "action": "ocr_extract_text_if_needed",
+      "optionalModule": "OCR",
+      "condition": "document_text_missing_or_low_confidence",
+      "fallback": "mark_text_extraction_for_manual_review",
+      "nextStatus": "extraction_pending"
+    },
+    {
+      "id": "ai_classify_document_type",
+      "sequence": 4,
+      "label": "AI classifies document type",
+      "ownerRole": "system",
+      "action": "ai_classify_document_type",
+      "requiredModule": "AI",
+      "humanReviewRequired": true,
+      "outputs": [
+        "documentType",
+        "classificationConfidence",
+        "classificationRationale"
+      ],
+      "nextStatus": "classification_pending"
+    },
+    {
+      "id": "ai_detect_matter_data",
+      "sequence": 5,
+      "label": "AI detects case number, court, parties, delivery date, deadlines, and required response",
+      "ownerRole": "system",
+      "action": "ai_extract_structured_fields",
+      "requiredModule": "AI",
+      "humanReviewRequired": true,
+      "fieldMappingRef": "../mappings/polish-court-matter-fields.json",
+      "fields": [
+        "case_number",
+        "court_name",
+        "client",
+        "opposing_party",
+        "delivery_date",
+        "deadlines",
+        "response_deadline",
+        "required_response"
+      ],
+      "outputs": [
+        "extractedMatterData",
+        "extractionConfidence",
+        "fieldsNeedingReview"
+      ],
+      "nextStatus": "data_review_required",
+      "reusableActionRef": "../actions/legal-deadline-detection.json"
+    },
+    {
+      "id": "create_document_record",
+      "sequence": 6,
+      "label": "System creates document record",
+      "ownerRole": "system",
+      "action": "create_document_record",
+      "requiredModule": "Documents",
+      "linksTo": [
+        "legal_case",
+        "source_system",
+        "document_source"
+      ]
+    },
+    {
+      "id": "update_legal_case_timeline",
+      "sequence": 7,
+      "label": "System updates Legal Case timeline",
+      "ownerRole": "system",
+      "action": "append_legal_case_timeline_event",
+      "requiredModule": "Legal",
+      "timelineEventTypes": [
+        "court_document_uploaded",
+        "court_document_classified",
+        "delivery_date_detected",
+        "deadline_detected"
+      ],
+      "nextStatus": "timeline_updated"
+    },
+    {
+      "id": "create_deadline_tasks_and_calendar_reminders",
+      "sequence": 8,
+      "label": "System creates tasks and calendar reminders if deadlines are detected",
+      "ownerRole": "system",
+      "action": "create_tasks_and_calendar_reminders",
+      "requiredModules": [
+        "BPM",
+        "Calendar"
+      ],
+      "condition": "deadlines_detected",
+      "taskTemplates": [
+        "review_court_document",
+        "prepare_required_response",
+        "verify_deadline_calculation"
+      ],
+      "calendarReminderOffsetsDays": [
+        -7,
+        -3,
+        -1
+      ],
+      "nextStatus": "tasks_scheduled",
+      "calendarSyncWorkflowRef": "court-calendar-sync.json"
+    },
+    {
+      "id": "user_confirm_extracted_data",
+      "sequence": 9,
+      "label": "User confirms extracted data",
+      "ownerRole": "legal_user",
+      "action": "approval",
+      "humanReviewRequired": true,
+      "required": true,
+      "allowedOutcomes": [
+        "confirmed",
+        "corrected_and_confirmed",
+        "needs_manual_completion",
+        "reject_import"
+      ],
+      "nextStatus": "confirmed"
+    }
+  ],
+  "automationOutputs": {
+    "documentRecord": true,
+    "legalCaseTimelineEvent": true,
+    "tasksCreatedWhenDeadlinesDetected": true,
+    "calendarRemindersCreatedWhenDeadlinesDetected": true,
+    "requiresUserConfirmationBeforeFinalization": true
+  },
+  "safety": {
+    "noScraping": true,
+    "noExternalCourtPortalCalls": true,
+    "aiRequiresHumanConfirmation": true,
+    "deadlineTasksRequireSourceTraceability": true
+  },
+  "_packLoader": {
+    "scan": false,
+    "reason": "Legal-PL skeleton artifact; validated by readiness gate and contract tests, not imported as runtime pack entity."
+  }
+}

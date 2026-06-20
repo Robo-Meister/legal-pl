@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robo-connector.local/schemas/legal-pl/normalized-legal-act.schema.json",
+  "title": "Legal-PL Normalized Legal Act",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "actType": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "publicationDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "effectiveDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "identifier": {
+      "type": "string"
+    },
+    "journalYear": {
+      "type": [
+        "integer",
+        "string",
+        "null"
+      ]
+    },
+    "journalPosition": {
+      "type": [
+        "integer",
+        "string",
+        "null"
+      ]
+    },
+    "sourceUrl": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "textContent": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sourceSystem": {
+      "type": "string",
+      "enum": [
+        "ISAP",
+        "SEJM_ELI",
+        "DZIENNIK_USTAW",
+        "MONITOR_POLSKI"
+      ]
+    },
+    "sourceExternalId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "checksum": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "title",
+    "identifier",
+    "sourceSystem"
+  ],
+  "_packLoader": {
+    "scan": false,
+    "reason": "Legal-PL skeleton artifact; validated by readiness gate and contract tests, not imported as runtime pack entity."
+  }
+}

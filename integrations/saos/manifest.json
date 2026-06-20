@@ -1,0 +1,86 @@
+{
+  "id": "legal_pl.saos_case_law_api",
+  "key": "legal_pl_saos_case_law_api",
+  "name": "SAOS Public Case-Law API",
+  "version": "0.1.0",
+  "type": "integration_manifest",
+  "category": "case_law_reference",
+  "provider": "System Analizy Orzeczeń Sądowych (SAOS)",
+  "description": "Integration definition for searching Polish court judgments through the SAOS public case-law API and storing selected judgments as Legal-PL references.",
+  "documentation": {
+    "general": "https://www.saos.org.pl/help/index.php/dokumentacja-api",
+    "search": "https://www.saos.org.pl/help/index.php/dokumentacja-api/api-przeszukiwania-danych",
+    "details": "https://www.saos.org.pl/help/index.php/dokumentacja-api/api-przegladania-danych"
+  },
+  "endpoints": {
+    "searchJudgments": {
+      "method": "GET",
+      "url": "https://www.saos.org.pl/api/search/judgments",
+      "accept": "application/json"
+    },
+    "judgmentDetails": {
+      "method": "GET",
+      "urlTemplate": "https://www.saos.org.pl/api/judgments/{judgmentId}",
+      "accept": "application/json"
+    }
+  },
+  "features": [
+    "search_by_keyword",
+    "search_by_court_type",
+    "search_by_date_range",
+    "search_by_case_number_if_available",
+    "store_selected_judgment_as_legal_reference",
+    "link_judgment_to_legal_case_document_or_regulation"
+  ],
+  "searchParameters": {
+    "keyword": {
+      "type": "string",
+      "mapsTo": "all"
+    },
+    "courtType": {
+      "type": "enum",
+      "mapsTo": "courtType",
+      "allowedValues": [
+        "COMMON",
+        "SUPREME",
+        "ADMINISTRATIVE",
+        "CONSTITUTIONAL_TRIBUNAL",
+        "NATIONAL_APPEAL_CHAMBER"
+      ]
+    },
+    "dateFrom": {
+      "type": "date",
+      "mapsTo": "judgmentDateFrom"
+    },
+    "dateTo": {
+      "type": "date",
+      "mapsTo": "judgmentDateTo"
+    },
+    "caseNumber": {
+      "type": "string",
+      "mapsTo": "caseNumber",
+      "optional": true
+    }
+  },
+  "normalizedResultSchema": "normalized-result.schema.json",
+  "storeAsReference": {
+    "entityType": "legal_reference",
+    "referenceType": "case_law_judgment",
+    "allowedLinks": [
+      "legal_case",
+      "document",
+      "regulation"
+    ],
+    "auditEvents": [
+      "saos_judgment_selected",
+      "legal_reference_created",
+      "legal_reference_linked"
+    ]
+  },
+  "safety": {
+    "readOnly": true,
+    "storesCredentials": false,
+    "requiresUserSelectionBeforeStoringReference": true,
+    "respectSourceTermsAndAttribution": true
+  }
+}

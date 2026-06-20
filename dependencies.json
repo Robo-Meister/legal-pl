@@ -1,0 +1,70 @@
+{
+  "slug": "legal-pl",
+  "version": "0.1.0",
+  "requires": [
+    {
+      "module": "legal",
+      "purpose": "Core matter and law-office domain foundation for Polish legal operations."
+    },
+    {
+      "module": "documents",
+      "purpose": "Document organization foundation for future Polish matter templates and evidence records."
+    },
+    {
+      "module": "calendar",
+      "purpose": "Deadline, appointment, hearing, and reminder scheduling foundation."
+    },
+    {
+      "module": "bpm",
+      "purpose": "Workflow orchestration foundation for future Polish law-office processes."
+    },
+    {
+      "module": "crm",
+      "purpose": "Client, counterparty, contact, and matter participant context."
+    },
+    {
+      "module": "communication",
+      "purpose": "Communication history and controlled client/counterparty correspondence foundation."
+    },
+    {
+      "module": "ai",
+      "purpose": "Controlled AI support foundation for future human-reviewed drafting and summarization flows."
+    }
+  ],
+  "optionalDependencies": [
+    {
+      "module": "finance",
+      "purpose": "Optional billing, fee, settlement, and receivable context."
+    },
+    {
+      "module": "store",
+      "purpose": "Optional Robo Store discovery and package expansion paths."
+    },
+    {
+      "module": "risk",
+      "purpose": "Optional risk controls and review flags for matters and documents."
+    },
+    {
+      "module": "ocr",
+      "purpose": "Optional OCR extraction for scanned matter documents."
+    },
+    {
+      "module": "e-signature",
+      "purpose": "Optional electronic signature handoff for engagement letters and matter documents."
+    }
+  ],
+  "packageDependencies": [],
+  "moduleRequirements": [
+    "legal",
+    "documents",
+    "calendar",
+    "bpm",
+    "crm",
+    "communication",
+    "ai"
+  ],
+  "_packLoader": {
+    "scan": false,
+    "reason": "Legal-PL skeleton artifact; validated by readiness gate and contract tests, not imported as runtime pack entity."
+  }
+}

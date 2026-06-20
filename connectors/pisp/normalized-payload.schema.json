@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robo-connector.local/schemas/legal-pl/pisp-normalized-payload.schema.json",
+  "title": "Legal-PL PISP Normalized Payload",
+  "description": "Adapter-ready normalized payload for Polish Court Information Portal matter events. Public OpenAPI for PISP is not confirmed; this schema is intended for manual import, partner API, or future official integration payloads only.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "caseNumber": {
+      "type": "string",
+      "description": "Court case number / sygnatura akt exactly as provided by the source."
+    },
+    "court": {
+      "type": "string",
+      "description": "Full court name from the source payload or document."
+    },
+    "division": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Court division / wydział when available."
+    },
+    "eventType": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Normalized or source-provided event type, such as hearing, filing, delivery, order, or judgment."
+    },
+    "eventDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Event date in ISO-8601 full-date format when available."
+    },
+    "documentType": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Document type from the source payload or normalized adapter mapping."
+    },
+    "documentName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Document title or display name."
+    },
+    "documentDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Document date in ISO-8601 full-date format when available."
+    },
+    "deliveryDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Legally relevant delivery/service date in ISO-8601 full-date format when available."
+    },
+    "deadline": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Response or action deadline in ISO-8601 full-date format when available."
+    },
+    "sourceUrl": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "description": "Source URL reference when provided by manual import, partner API, or future official integration. Do not store credentials, tokens, or session URLs."
+    },
+    "sourceExternalId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "External source identifier for the event, document, or portal record."
+    },
+    "attachmentReference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Internal attachment reference or document storage pointer."
+    }
+  },
+  "required": [
+    "caseNumber",
+    "court"
+  ],
+  "_packLoader": {
+    "scan": false,
+    "reason": "Legal-PL skeleton artifact; validated by readiness gate and contract tests, not imported as runtime pack entity."
+  }
+}

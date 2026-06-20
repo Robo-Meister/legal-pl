@@ -1,0 +1,149 @@
+{
+  "channel": "apps",
+  "id": "legal-pl",
+  "key": "legal-pl",
+  "name": "legal-pl",
+  "title": "Legal-PL Law Office Package",
+  "version": "0.1.0",
+  "type": "bundle",
+  "entry": "manifest.json",
+  "description": "Initial Robo Store package skeleton for Polish law office workflows. It declares Legal-PL metadata, store categories, required modules, optional modules, and installable manifest files without business logic.",
+  "countryCode": "PL",
+  "available": true,
+  "maturity": "skeleton",
+  "tags": [
+    "legal",
+    "polish-law",
+    "law-office",
+    "matter-management"
+  ],
+  "categories": [
+    "legal",
+    "polish-law",
+    "law-office",
+    "matter-management"
+  ],
+  "solutionTags": [
+    "solution:legal-pl"
+  ],
+  "dependencies": [
+    "legal-office-core"
+  ],
+  "optionalDependencies": [
+    "Finance",
+    "Store",
+    "Risk",
+    "OCR",
+    "E-signature"
+  ],
+  "modules": [
+    "Legal",
+    "Documents",
+    "Calendar",
+    "BPM",
+    "CRM",
+    "Communication",
+    "AI"
+  ],
+  "modules_required": [
+    "legal",
+    "documents",
+    "calendar",
+    "bpm",
+    "crm",
+    "communication",
+    "ai"
+  ],
+  "files": [
+    "meta.json",
+    "manifest.json",
+    "dependencies.json",
+    "app.json",
+    "store/listing.json",
+    "mappings/polish-court-matter-fields.json",
+    "connectors/pisp/connector.json",
+    "connectors/pisp/normalized-payload.schema.json",
+    "workflows/manual-court-document-import.json",
+    "actions/legal-deadline-detection.json",
+    "workflows/court-calendar-sync.json",
+    "integrations/saos/manifest.json",
+    "integrations/saos/normalized-result.schema.json",
+    "references/legal-reference-library.json",
+    "connectors/legal-acts/connectors.json",
+    "connectors/legal-acts/normalized-legal-act.schema.json",
+    "workflows/legal-act-update-detection.json",
+    "workflows/matter-templates/polish-legal-matter-workflows.json",
+    "security/roles-permissions.json",
+    "compliance/audit-standards.json",
+    "dashboard/dashboard.json",
+    "docs/README.md",
+    "README.md"
+  ],
+  "on_install": {
+    "open_application": "app.json",
+    "load_dependencies": "dependencies.json",
+    "show_store_listing": "store/listing.json"
+  },
+  "prerequisites": {
+    "dependencies": [],
+    "modules": [
+      "legal",
+      "documents",
+      "calendar",
+      "bpm",
+      "crm",
+      "communication",
+      "ai"
+    ]
+  },
+  "jurisdiction": {
+    "country": "PL",
+    "notes": "Relationship-led Polish legal-office pilot; not self-service legal automation."
+  },
+  "support_level": "managed_only",
+  "legal_capabilities": {
+    "enabled_workflows": [
+      "matter_intake",
+      "matter_workspace",
+      "document_request",
+      "evidence_collection",
+      "internal_task_distribution",
+      "court_communication_log",
+      "manual_deadline_queue",
+      "template_review_gate",
+      "folder_migration",
+      "risk_complexity_pricing_tags"
+    ],
+    "review_required_for": [
+      "civil_litigation",
+      "family_law",
+      "criminal_law",
+      "immigration",
+      "personal_injury",
+      "debt_collection",
+      "probate_estate",
+      "state_specific_deadlines",
+      "client_portal_external_communication"
+    ]
+  },
+  "blocked_capabilities": [
+    "live_trust_account_movement",
+    "live_efiling",
+    "live_service_of_process",
+    "autonomous_legal_advice",
+    "autonomous_deadline_finalization",
+    "client_facing_ai_legal_answers"
+  ],
+  "requires_signoff": [
+    "responsible_attorney_or_legal_ops_owner",
+    "jurisdiction_review",
+    "disclaimer_acknowledgement"
+  ],
+  "source_references": [
+    "config/robo_connector/legal_office_disclaimer_policy.v1.json",
+    "config/robo_connector/legal_office_trust_account_guardrails.v1.json",
+    "config/robo_connector/legal_office_efiling_connector_guardrails.v1.json",
+    "solution/legal-office/README.md"
+  ],
+  "review_status": "seed"
+}

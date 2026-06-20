@@ -1,0 +1,161 @@
+{
+  "id": "legal_pl.roles_permissions",
+  "version": "0.1.0",
+  "type": "roles_permissions_config",
+  "description": "Safe default role and permission assumptions for Polish law office operations in Legal-PL.",
+  "roles": [
+    {
+      "key": "managing_partner",
+      "name": "Managing Partner",
+      "scope": "internal",
+      "permissions": [
+        "matter:read_all",
+        "matter:manage_all",
+        "document:read_all",
+        "document:share_explicitly",
+        "deadline:confirm",
+        "ai_analysis:approve_for_sharing",
+        "audit:read_all",
+        "roles:manage"
+      ]
+    },
+    {
+      "key": "attorney_advocate",
+      "name": "Attorney / Advocate",
+      "scope": "internal",
+      "permissions": [
+        "matter:read_assigned",
+        "matter:update_assigned",
+        "document:read_assigned",
+        "document:upload",
+        "document:share_explicitly",
+        "deadline:confirm",
+        "ai_analysis:review",
+        "ai_analysis:approve_for_sharing"
+      ]
+    },
+    {
+      "key": "legal_counsel",
+      "name": "Legal Counsel",
+      "scope": "internal",
+      "permissions": [
+        "matter:read_assigned",
+        "matter:update_assigned",
+        "document:read_assigned",
+        "document:upload",
+        "document:share_explicitly",
+        "deadline:confirm",
+        "ai_analysis:review",
+        "ai_analysis:approve_for_sharing"
+      ]
+    },
+    {
+      "key": "trainee_lawyer",
+      "name": "Trainee Lawyer",
+      "scope": "internal",
+      "permissions": [
+        "matter:read_assigned",
+        "document:read_assigned",
+        "document:upload_draft",
+        "deadline:suggest",
+        "ai_analysis:review_draft"
+      ],
+      "restrictions": [
+        "cannot_confirm_binding_deadlines",
+        "cannot_share_court_documents_without_approval",
+        "cannot_approve_ai_analysis_for_client"
+      ]
+    },
+    {
+      "key": "paralegal",
+      "name": "Paralegal",
+      "scope": "internal",
+      "permissions": [
+        "matter:read_assigned",
+        "document:upload",
+        "document:index",
+        "task:manage_assigned",
+        "calendar:prepare_events",
+        "deadline:suggest"
+      ],
+      "restrictions": [
+        "cannot_confirm_binding_deadlines",
+        "cannot_share_court_documents_without_approval",
+        "cannot_approve_ai_analysis_for_client"
+      ]
+    },
+    {
+      "key": "secretary",
+      "name": "Secretary",
+      "scope": "internal",
+      "permissions": [
+        "matter:read_limited_assigned",
+        "document:upload_incoming",
+        "task:manage_administrative",
+        "calendar:manage_scheduling",
+        "message:send_approved_templates"
+      ],
+      "restrictions": [
+        "cannot_read_internal_legal_notes_by_default",
+        "cannot_confirm_binding_deadlines",
+        "cannot_approve_ai_analysis_for_client"
+      ]
+    },
+    {
+      "key": "client",
+      "name": "Client",
+      "scope": "external",
+      "permissions": [
+        "shared_document:read",
+        "shared_task:read_update",
+        "shared_message:read_reply",
+        "client_upload:submit"
+      ],
+      "restrictions": [
+        "only_shared_documents_tasks_messages_visible",
+        "no_internal_legal_notes",
+        "no_unshared_court_documents",
+        "no_unapproved_ai_analysis"
+      ]
+    },
+    {
+      "key": "external_expert",
+      "name": "External Expert",
+      "scope": "external",
+      "permissions": [
+        "shared_document:read",
+        "expert_task:read_update",
+        "expert_note:submit"
+      ],
+      "restrictions": [
+        "only_explicitly_shared_scope_visible",
+        "no_internal_legal_notes_unless_explicitly_shared",
+        "no_client_portal_full_access"
+      ]
+    }
+  ],
+  "accessAssumptions": {
+    "clientsCanOnlySeeSharedDocumentsTasksMessages": true,
+    "internalLegalNotesPrivateByDefault": true,
+    "courtDocumentsRequireExplicitSharing": true,
+    "aiGeneratedLegalAnalysisInternalUntilApproved": true
+  },
+  "defaultSharingPolicy": {
+    "internalLegalNotes": "private_by_default",
+    "courtDocuments": "explicit_share_required",
+    "aiGeneratedLegalAnalysis": "internal_until_approved",
+    "clientPortalVisibility": "shared_items_only"
+  },
+  "auditEvents": [
+    "role_assigned",
+    "role_changed",
+    "document_shared_explicitly",
+    "court_document_share_approved",
+    "ai_analysis_approved_for_sharing",
+    "client_access_revoked"
+  ],
+  "_packLoader": {
+    "scan": false,
+    "reason": "Legal-PL skeleton artifact; validated by readiness gate and contract tests, not imported as runtime pack entity."
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "id": "legal_pl.matter_workflow_templates",
+  "version": "0.1.0",
+  "type": "workflow_template_collection",
+  "description": "Initial Polish legal matter workflow templates for law office matter management.",
+  "commonRequirements": {
+    "manualConfirmationSteps": true,
+    "documentLinks": true,
+    "calendarLinks": true,
+    "auditLog": true
+  },
+  "templates": [
+    {
+      "id": "new_court_case_intake",
+      "name": "New court case intake",
+      "responsibleRole": "case_manager",
+      "requiredFields": [
+        "case_number",
+        "court_name",
+        "client",
+        "opposing_party",
+        "matter_type"
+      ],
+      "optionalAiSupport": [
+        "matter_summary",
+        "party_extraction",
+        "risk_notes"
+      ],
+      "manualConfirmationSteps": [
+        "confirm_case_data",
+        "confirm_party_links"
+      ],
+      "documentLinks": [
+        "initial_claim",
+        "power_of_attorney",
+        "client_documents"
+      ],
+      "calendarLinks": [
+        "initial_deadlines"
+      ],
+      "auditLog": [
+        "case_intake_created",
+        "case_intake_confirmed"
+      ]
+    },
+    {
+      "id": "court_document_received",
+      "name": "Court document received",
+      "responsibleRole": "legal_assistant",
+      "requiredFields": [
+        "case_number",
+        "document_source",
+        "delivery_date",
+        "document_type"
+      ],
+      "optionalAiSupport": [
+        "document_classification",
+        "deadline_detection",
+        "required_response_detection"
+      ],
+      "manualConfirmationSteps": [
+        "confirm_document_metadata",
+        "confirm_deadlines"
+      ],
+      "documentLinks": [
+        "received_court_document"
+      ],
+      "calendarLinks": [
+        "document_delivery",
+        "response_deadline"
+      ],
+      "auditLog": [
+        "court_document_received",
+        "document_metadata_confirmed"
+      ]
+    },
+    {
+      "id": "deadline_response_preparation",
+      "name": "Deadline response preparation",
+      "responsibleRole": "attorney",
+      "requiredFields": [
+        "case_number",
+        "response_deadline",
+        "deadline_type",
+        "responsible_user"
+      ],
+      "optionalAiSupport": [
+        "draft_response_outline",
+        "legal_basis_suggestions",
+        "checklist_generation"
+      ],
+      "manualConfirmationSteps": [
+        "confirm_strategy",
+        "approve_response_before_filing"
+      ],
+      "documentLinks": [
+        "source_document",
+        "draft_response",
+        "filed_response"
+      ],
+      "calendarLinks": [
+        "internal_preparation_deadline",
+        "response_deadline"
+      ],
+      "auditLog": [
+        "deadline_response_started",
+        "response_approved",
+        "response_filed"
+      ]
+    },
+    {
+      "id": "client_document_request",
+      "name": "Client document request",
+      "responsibleRole": "client_service",
+      "requiredFields": [
+        "client",
+        "case_number",
+        "requested_documents",
+        "client_response_deadline"
+      ],
+      "optionalAiSupport": [
+        "request_message_draft",
+        "missing_document_detection"
+      ],
+      "manualConfirmationSteps": [
+        "approve_client_request",
+        "confirm_received_documents"
+      ],
+      "documentLinks": [
+        "client_request",
+        "client_uploads"
+      ],
+      "calendarLinks": [
+        "client_response_deadline"
+      ],
+      "auditLog": [
+        "client_document_request_sent",
+        "client_documents_received"
+      ]
+    },
+    {
+      "id": "hearing_preparation",
+      "name": "Hearing preparation",
+      "responsibleRole": "attorney",
+      "requiredFields": [
+        "case_number",
+        "hearing_date",
+        "court_name",
+        "responsible_user"
+      ],
+      "optionalAiSupport": [
+        "hearing_brief",
+        "evidence_checklist",
+        "question_outline"
+      ],
+      "manualConfirmationSteps": [
+        "confirm_hearing_plan",
+        "confirm_preparation_complete"
+      ],
+      "documentLinks": [
+        "hearing_notice",
+        "evidence_bundle",
+        "hearing_notes"
+      ],
+      "calendarLinks": [
+        "hearing",
+        "internal_preparation_deadline"
+      ],
+      "auditLog": [
+        "hearing_preparation_started",
+        "hearing_plan_confirmed"
+      ]
+    },
+    {
+      "id": "judgment_received",
+      "name": "Judgment received",
+      "responsibleRole": "attorney",
+      "requiredFields": [
+        "case_number",
+        "document_type",
+        "delivery_date",
+        "judgment_date"
+      ],
+      "optionalAiSupport": [
+        "judgment_summary",
+        "appeal_deadline_detection",
+        "outcome_classification"
+      ],
+      "manualConfirmationSteps": [
+        "confirm_judgment_metadata",
+        "confirm_appeal_deadline"
+      ],
+      "documentLinks": [
+        "judgment_document"
+      ],
+      "calendarLinks": [
+        "appeal_deadline",
+        "client_update_deadline"
+      ],
+      "auditLog": [
+        "judgment_received",
+        "judgment_review_confirmed"
+      ]
+    },
+    {
+      "id": "appeal_analysis",
+      "name": "Appeal analysis",
+      "responsibleRole": "attorney",
+      "requiredFields": [
+        "case_number",
+        "appeal_deadline",
+        "judgment_reference",
+        "client"
+      ],
+      "optionalAiSupport": [
+        "appeal_ground_candidates",
+        "case_law_references",
+        "risk_confidence_notes"
+      ],
+      "manualConfirmationSteps": [
+        "confirm_appeal_recommendation",
+        "client_decision_recorded"
+      ],
+      "documentLinks": [
+        "judgment_document",
+        "appeal_analysis_memo",
+        "client_instruction"
+      ],
+      "calendarLinks": [
+        "appeal_deadline",
+        "internal_preparation_deadline"
+      ],
+      "auditLog": [
+        "appeal_analysis_started",
+        "appeal_decision_recorded"
+      ]
+    },
+    {
+      "id": "case_closure",
+      "name": "Case closure",
+      "responsibleRole": "case_manager",
+      "requiredFields": [
+        "case_number",
+        "closure_reason",
+        "final_status",
+        "client"
+      ],
+      "optionalAiSupport": [
+        "closure_summary",
+        "archive_checklist",
+        "lessons_learned_notes"
+      ],
+      "manualConfirmationSteps": [
+        "confirm_no_open_deadlines",
+        "approve_case_closure"
+      ],
+      "documentLinks": [
+        "closure_summary",
+        "final_documents",
+        "archive_manifest"
+      ],
+      "calendarLinks": [
+        "post_closure_follow_up"
+      ],
+      "auditLog": [
+        "case_closure_started",
+        "case_closed"
+      ]
+    }
+  ],
+  "_packLoader": {
+    "scan": false,
+    "reason": "Legal-PL skeleton artifact; validated by readiness gate and contract tests, not imported as runtime pack entity."
+  }
+}

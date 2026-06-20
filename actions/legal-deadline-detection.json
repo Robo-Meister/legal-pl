@@ -1,0 +1,176 @@
+{
+  "id": "legal_pl.action.detect_legal_deadline",
+  "key": "legal_pl_detect_legal_deadline",
+  "name": "Legal-PL Deadline Detection",
+  "version": "0.1.0",
+  "type": "workflow_action",
+  "category": "legal_pl_deadline_detection",
+  "description": "Reusable action for detecting candidate Polish legal deadlines from document text, document metadata, delivery date, and case context. Output is advisory until a user confirms it.",
+  "usableBy": [
+    "workflows/manual-court-document-import.json",
+    "connectors/pisp/connector.json",
+    "future_integrations"
+  ],
+  "input": {
+    "documentText": {
+      "type": "string",
+      "required": true,
+      "source": "OCR text, embedded document text, or normalized external payload text"
+    },
+    "documentType": {
+      "type": "string",
+      "required": true,
+      "source": "AI classification, user selection, PISP normalized payload, or partner integration"
+    },
+    "deliveryDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "required": false,
+      "source": "Detected or user-entered delivery/service date"
+    },
+    "caseContext": {
+      "type": "object",
+      "required": true,
+      "fields": [
+        "caseNumber",
+        "court",
+        "division",
+        "matterType",
+        "proceduralStage",
+        "client",
+        "opposingParty",
+        "responsibleUser"
+      ]
+    }
+  },
+  "output": {
+    "detectedDeadlineDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "deadlineType": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "allowedValues": [
+        "response_deadline",
+        "appeal_deadline",
+        "evidence_submission_deadline",
+        "fee_payment_deadline",
+        "hearing_preparation_deadline",
+        "client_response_deadline",
+        "other",
+        "unknown"
+      ]
+    },
+    "confidenceScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "legalBasis": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Legal basis detected in the document text or supplied by a trusted source; never invent one when not present."
+    },
+    "suggestedTask": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "fields": [
+        "title",
+        "description",
+        "dueDate",
+        "priority"
+      ]
+    },
+    "suggestedResponsiblePerson": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "suggestedCalendarEvent": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "fields": [
+        "title",
+        "date",
+        "eventType",
+        "reminders"
+      ]
+    },
+    "extractionSource": {
+      "type": "object",
+      "fields": [
+        "documentId",
+        "documentPage",
+        "textSpan",
+        "sourceSystem",
+        "sourceExternalId",
+        "modelOrExtractor"
+      ]
+    },
+    "requiresUserConfirmation": {
+      "type": "boolean",
+      "const": true
+    }
+  },
+  "rules": [
+    {
+      "id": "user_confirmation_required",
+      "description": "Always require user confirmation before creating binding legal deadlines.",
+      "enforcement": "block_deadline_creation_until_confirmed"
+    },
+    {
+      "id": "store_confidence_and_source",
+      "description": "Store AI confidence score and extraction source with every detected candidate deadline.",
+      "enforcement": "required_output_metadata"
+    },
+    {
+      "id": "audit_all_changes",
+      "description": "Log candidate creation, edits, confirmations, rejections, and calendar/task creation in the audit trail.",
+      "enforcement": "audit_trail_required"
+    },
+    {
+      "id": "legal_basis_not_invented",
+      "description": "Only populate legal basis when explicitly detected in the source or supplied by a trusted configured rule.",
+      "enforcement": "null_when_not_detected"
+    }
+  ],
+  "auditTrail": {
+    "enabled": true,
+    "events": [
+      "deadline_candidate_detected",
+      "deadline_candidate_updated",
+      "deadline_candidate_confirmed",
+      "deadline_candidate_rejected",
+      "binding_deadline_created",
+      "calendar_event_created",
+      "task_created"
+    ]
+  },
+  "safety": {
+    "createsBindingDeadlineAutomatically": false,
+    "requiresHumanConfirmation": true,
+    "storesAiConfidence": true,
+    "storesExtractionSource": true,
+    "logsAllChanges": true
+  },
+  "_packLoader": {
+    "scan": false,
+    "reason": "Legal-PL skeleton artifact; validated by readiness gate and contract tests, not imported as runtime pack entity."
+  }
+}

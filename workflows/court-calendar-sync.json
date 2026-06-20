@@ -1,0 +1,161 @@
+{
+  "id": "legal_pl.court_calendar_sync",
+  "key": "legal_pl_court_calendar_sync",
+  "name": "Court Calendar Synchronization",
+  "version": "0.1.0",
+  "type": "workflow_template",
+  "category": "legal_pl_calendar",
+  "trigger": "legal_case_event.created_or_updated",
+  "description": "Create or update structured calendar events from Polish legal matter events and court/document data.",
+  "primaryEntity": "legal_case",
+  "instantiationMode": "manual_or_template",
+  "requiresHumanReview": true,
+  "supportedEventTypes": [
+    {
+      "key": "hearing",
+      "label": "Hearing",
+      "localLabel": "Rozprawa"
+    },
+    {
+      "key": "session",
+      "label": "Session",
+      "localLabel": "Posiedzenie"
+    },
+    {
+      "key": "procedural_deadline",
+      "label": "Deadline",
+      "localLabel": "Termin procesowy"
+    },
+    {
+      "key": "document_delivery",
+      "label": "Document delivery",
+      "localLabel": "Doręczenie"
+    },
+    {
+      "key": "internal_preparation_deadline",
+      "label": "Internal preparation deadline",
+      "localLabel": "Wewnętrzny termin przygotowania"
+    },
+    {
+      "key": "client_response_deadline",
+      "label": "Client response deadline",
+      "localLabel": "Termin odpowiedzi klienta"
+    }
+  ],
+  "input": {
+    "caseNumber": "string",
+    "eventType": "supportedEventTypes.key",
+    "eventDate": "date",
+    "sourceHash": "string",
+    "legalCaseId": "string",
+    "sourceDocumentId": "string|null",
+    "responsibleUserId": "string|null"
+  },
+  "duplicatePrevention": {
+    "strategy": "upsert_by_composite_key",
+    "compositeKey": [
+      "caseNumber",
+      "eventType",
+      "eventDate",
+      "sourceHash"
+    ],
+    "onDuplicate": "update_existing_calendar_event_and_audit_change"
+  },
+  "steps": [
+    {
+      "id": "normalize_case_event",
+      "sequence": 1,
+      "label": "Normalize case or document event",
+      "ownerRole": "system",
+      "action": "normalize_legal_case_event",
+      "outputs": [
+        "caseNumber",
+        "eventType",
+        "eventDate",
+        "sourceHash"
+      ]
+    },
+    {
+      "id": "deduplicate_calendar_event",
+      "sequence": 2,
+      "label": "Prevent duplicate events using case number, event type, date, and source hash",
+      "ownerRole": "system",
+      "action": "find_or_create_calendar_event_by_composite_key",
+      "dedupeKeyRef": "duplicatePrevention.compositeKey"
+    },
+    {
+      "id": "create_or_update_calendar_event",
+      "sequence": 3,
+      "label": "Create or update Calendar event",
+      "ownerRole": "system",
+      "action": "upsert_calendar_event",
+      "requiredModule": "Calendar"
+    },
+    {
+      "id": "link_event_to_legal_case",
+      "sequence": 4,
+      "label": "Link event to Legal Case",
+      "ownerRole": "system",
+      "action": "link_calendar_event",
+      "targetEntity": "legal_case",
+      "requiredModule": "Legal"
+    },
+    {
+      "id": "link_event_to_source_document",
+      "sequence": 5,
+      "label": "Link event to source document",
+      "ownerRole": "system",
+      "action": "link_calendar_event",
+      "targetEntity": "document",
+      "requiredModule": "Documents",
+      "condition": "sourceDocumentId_present"
+    },
+    {
+      "id": "assign_responsible_user",
+      "sequence": 6,
+      "label": "Assign responsible user",
+      "ownerRole": "system",
+      "action": "assign_calendar_owner",
+      "fallback": "use_legal_case_responsible_user"
+    },
+    {
+      "id": "add_reminders",
+      "sequence": 7,
+      "label": "Add reminders",
+      "ownerRole": "system",
+      "action": "create_calendar_reminders",
+      "defaultReminderOffsetsDays": [
+        -14,
+        -7,
+        -3,
+        -1
+      ]
+    },
+    {
+      "id": "audit_calendar_sync",
+      "sequence": 8,
+      "label": "Log calendar synchronization change",
+      "ownerRole": "system",
+      "action": "write_audit_trail",
+      "auditEvents": [
+        "calendar_event_created",
+        "calendar_event_updated",
+        "calendar_event_deduplicated",
+        "calendar_event_linked_to_case",
+        "calendar_event_linked_to_document"
+      ]
+    }
+  ],
+  "outputs": {
+    "calendarEventId": "string",
+    "legalCaseLinkCreated": true,
+    "sourceDocumentLinkCreatedWhenAvailable": true,
+    "responsibleUserAssigned": true,
+    "remindersAdded": true,
+    "duplicatePreventedByCompositeKey": true
+  },
+  "_packLoader": {
+    "scan": false,
+    "reason": "Legal-PL skeleton artifact; validated by readiness gate and contract tests, not imported as runtime pack entity."
+  }
+}

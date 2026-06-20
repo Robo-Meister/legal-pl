@@ -1,0 +1,164 @@
+{
+  "id": "legal_pl.dashboard.default",
+  "version": "0.1.0",
+  "type": "dashboard_config",
+  "title": "Legal-PL Law Office Dashboard",
+  "description": "Initial dashboard widgets for Polish law office users using Legal-PL package configuration.",
+  "widgets": [
+    {
+      "key": "new_court_documents",
+      "title": "New court documents",
+      "dataSource": "documents",
+      "filters": {
+        "documentSource": [
+          "portal_informacyjny",
+          "court_service",
+          "e_delivery"
+        ],
+        "status": "new"
+      },
+      "defaultRoles": [
+        "managing_partner",
+        "attorney_advocate",
+        "legal_counsel",
+        "paralegal",
+        "secretary"
+      ]
+    },
+    {
+      "key": "upcoming_deadlines",
+      "title": "Upcoming deadlines",
+      "dataSource": "deadlines",
+      "filters": {
+        "dateWindowDays": 30,
+        "status": [
+          "confirmed",
+          "pending_confirmation"
+        ]
+      },
+      "defaultRoles": [
+        "managing_partner",
+        "attorney_advocate",
+        "legal_counsel",
+        "trainee_lawyer",
+        "paralegal"
+      ]
+    },
+    {
+      "key": "upcoming_hearings",
+      "title": "Upcoming hearings",
+      "dataSource": "calendar",
+      "filters": {
+        "eventType": "hearing",
+        "dateWindowDays": 60
+      },
+      "defaultRoles": [
+        "managing_partner",
+        "attorney_advocate",
+        "legal_counsel",
+        "trainee_lawyer",
+        "secretary"
+      ]
+    },
+    {
+      "key": "matters_requiring_confirmation",
+      "title": "Matters requiring confirmation",
+      "dataSource": "legal_case",
+      "filters": {
+        "requiresUserConfirmation": true
+      },
+      "defaultRoles": [
+        "managing_partner",
+        "attorney_advocate",
+        "legal_counsel"
+      ]
+    },
+    {
+      "key": "documents_awaiting_review",
+      "title": "Documents awaiting review",
+      "dataSource": "documents",
+      "filters": {
+        "reviewStatus": "awaiting_review"
+      },
+      "defaultRoles": [
+        "managing_partner",
+        "attorney_advocate",
+        "legal_counsel",
+        "trainee_lawyer",
+        "paralegal"
+      ]
+    },
+    {
+      "key": "client_requests",
+      "title": "Client requests",
+      "dataSource": "tasks",
+      "filters": {
+        "taskType": "client_request",
+        "status": [
+          "open",
+          "waiting_client"
+        ]
+      },
+      "defaultRoles": [
+        "managing_partner",
+        "attorney_advocate",
+        "legal_counsel",
+        "paralegal",
+        "secretary"
+      ]
+    },
+    {
+      "key": "high_risk_matters",
+      "title": "High-risk matters",
+      "dataSource": "legal_case",
+      "filters": {
+        "riskLevel": [
+          "high",
+          "critical"
+        ]
+      },
+      "defaultRoles": [
+        "managing_partner",
+        "attorney_advocate",
+        "legal_counsel"
+      ]
+    },
+    {
+      "key": "recent_legal_references",
+      "title": "Recent legal references",
+      "dataSource": "legal_reference",
+      "filters": {
+        "dateWindowDays": 14
+      },
+      "defaultRoles": [
+        "managing_partner",
+        "attorney_advocate",
+        "legal_counsel",
+        "trainee_lawyer"
+      ]
+    },
+    {
+      "key": "ai_suggestions_requiring_approval",
+      "title": "AI suggestions requiring approval",
+      "dataSource": "ai_suggestions",
+      "filters": {
+        "approvalStatus": "pending",
+        "scope": "legal_pl"
+      },
+      "defaultRoles": [
+        "managing_partner",
+        "attorney_advocate",
+        "legal_counsel"
+      ]
+    }
+  ],
+  "safety": {
+    "respectRolePermissions": true,
+    "hideInternalNotesFromClients": true,
+    "hideUnapprovedAiAnalysisFromExternalUsers": true
+  },
+  "_packLoader": {
+    "scan": false,
+    "reason": "Legal-PL skeleton artifact; validated by readiness gate and contract tests, not imported as runtime pack entity."
+  }
+}

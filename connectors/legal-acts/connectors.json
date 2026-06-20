@@ -1,0 +1,64 @@
+{
+  "id": "legal_pl.legal_act_connectors",
+  "version": "0.1.0",
+  "type": "connector_placeholder_collection",
+  "description": "Adapter-ready placeholders for Polish legal act source synchronization. These definitions do not perform live synchronization by themselves.",
+  "normalizedSchema": "normalized-legal-act.schema.json",
+  "connectors": [
+    {
+      "key": "isap",
+      "name": "ISAP",
+      "sourceSystem": "ISAP",
+      "baseUrl": "https://isap.sejm.gov.pl/",
+      "mode": "placeholder",
+      "capabilities": [
+        "manual_import",
+        "future_official_or_partner_adapter"
+      ]
+    },
+    {
+      "key": "sejm_eli_api",
+      "name": "Sejm ELI API",
+      "sourceSystem": "SEJM_ELI",
+      "baseUrl": "https://api.sejm.gov.pl/eli/",
+      "documentationUrl": "https://api.sejm.gov.pl/API_pl.html",
+      "mode": "placeholder",
+      "capabilities": [
+        "future_api_adapter",
+        "legal_act_metadata",
+        "legal_act_text"
+      ]
+    },
+    {
+      "key": "dziennik_ustaw",
+      "name": "Dziennik Ustaw",
+      "sourceSystem": "DZIENNIK_USTAW",
+      "journalCode": "DU",
+      "mode": "placeholder",
+      "capabilities": [
+        "official_journal_reference",
+        "future_eli_adapter"
+      ]
+    },
+    {
+      "key": "monitor_polski",
+      "name": "Monitor Polski",
+      "sourceSystem": "MONITOR_POLSKI",
+      "journalCode": "MP",
+      "mode": "placeholder",
+      "capabilities": [
+        "official_journal_reference",
+        "future_eli_adapter"
+      ]
+    }
+  ],
+  "safety": {
+    "storesCredentials": false,
+    "requiresSourceAttribution": true,
+    "manualReviewBeforeRegulatoryUpdate": true
+  },
+  "_packLoader": {
+    "scan": false,
+    "reason": "Legal-PL skeleton artifact; validated by readiness gate and contract tests, not imported as runtime pack entity."
+  }
+}

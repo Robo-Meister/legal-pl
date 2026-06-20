@@ -1,0 +1,103 @@
+{
+  "id": "legal_pl.reference_library",
+  "version": "0.1.0",
+  "type": "reference_library_config",
+  "description": "Legal-PL reference library structure for storing and linking legal references to matters, documents, and workflows.",
+  "referenceTypes": [
+    "court_judgment",
+    "legal_act",
+    "article_provision",
+    "commentary_note",
+    "internal_legal_memo",
+    "clause_template",
+    "procedural_checklist",
+    "regulation_update"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "source": {
+      "type": "string",
+      "required": true
+    },
+    "sourceUrl": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "publicationDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "effectiveDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "default": "PL"
+    },
+    "tags": {
+      "type": "array",
+      "items": "string"
+    },
+    "linkedMatters": {
+      "type": "array",
+      "items": "legal_case_reference"
+    },
+    "linkedDocuments": {
+      "type": "array",
+      "items": "document_reference"
+    },
+    "linkedWorkflows": {
+      "type": "array",
+      "items": "workflow_reference"
+    },
+    "aiSummary": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "humanReviewRequired": true
+    },
+    "riskConfidenceNotes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "linkTargets": [
+    "legal_case",
+    "document",
+    "workflow",
+    "regulation"
+  ],
+  "auditEvents": [
+    "legal_reference_created",
+    "legal_reference_updated",
+    "legal_reference_linked_to_matter",
+    "legal_reference_linked_to_document",
+    "legal_reference_linked_to_workflow",
+    "legal_reference_ai_summary_reviewed"
+  ],
+  "safety": {
+    "aiSummaryRequiresHumanReview": true,
+    "sourceAttributionRequired": true,
+    "auditTrailRequired": true
+  },
+  "_packLoader": {
+    "scan": false,
+    "reason": "Legal-PL skeleton artifact; validated by readiness gate and contract tests, not imported as runtime pack entity."
+  }
+}

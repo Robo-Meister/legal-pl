@@ -1,0 +1,285 @@
+{
+  "schema": "legal-pl.polish-court-matter-fields.v1",
+  "package": "legal-pl",
+  "version": "0.1.0",
+  "jurisdiction": "PL",
+  "description": "Default field definitions and mapping standards for Polish court matter records imported from court portals, document intake, CRM, or legacy case-management systems.",
+  "recordType": "polish_court_matter",
+  "fieldDefinitions": [
+    {
+      "key": "case_number",
+      "label": "Case number",
+      "localLabel": "Sygnatura akt",
+      "type": "string",
+      "required": true,
+      "aliases": [
+        "sygnatura",
+        "sygnatura_akt",
+        "caseNo",
+        "case_number"
+      ],
+      "mappingStandard": "Preserve the court-provided case signature exactly as shown, including Roman numerals, department prefixes, spaces, and slash-separated year suffixes."
+    },
+    {
+      "key": "court_name",
+      "label": "Court name",
+      "localLabel": "Nazwa sądu",
+      "type": "string",
+      "required": true,
+      "aliases": [
+        "sad",
+        "sąd",
+        "court",
+        "courtName"
+      ],
+      "mappingStandard": "Use the full official court name from the source record or document heading."
+    },
+    {
+      "key": "court_division",
+      "label": "Court division",
+      "localLabel": "Wydział",
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "wydzial",
+        "wydział",
+        "division",
+        "department"
+      ],
+      "mappingStandard": "Store the division name or numeral exactly as provided, for example commercial, civil, criminal, labor, land and mortgage register, or appeal division labels."
+    },
+    {
+      "key": "court_staff",
+      "label": "Judge / referendary / court clerk",
+      "localLabel": "Sędzia / referendarz / pracownik sądu",
+      "type": "object",
+      "required": false,
+      "aliases": [
+        "judge",
+        "sedzia",
+        "sędzia",
+        "referendarz",
+        "court_clerk",
+        "pracownik_sadu"
+      ],
+      "properties": {
+        "name": "string",
+        "role": "judge|referendary|court_clerk|unknown"
+      },
+      "mappingStandard": "Capture named court personnel with role when available; do not infer role from name alone."
+    },
+    {
+      "key": "client",
+      "label": "Client",
+      "localLabel": "Klient",
+      "type": "party_reference",
+      "required": true,
+      "aliases": [
+        "client",
+        "klient",
+        "principal",
+        "mocodawca"
+      ],
+      "mappingStandard": "Link to the CRM client record when available; otherwise store normalized party name and source identifier."
+    },
+    {
+      "key": "opposing_party",
+      "label": "Opposing party",
+      "localLabel": "Strona przeciwna",
+      "type": "party_reference",
+      "required": false,
+      "aliases": [
+        "opponent",
+        "opposing_party",
+        "strona_przeciwna",
+        "counterparty"
+      ],
+      "mappingStandard": "Capture the opposing party as a distinct party reference and avoid merging with representative or court-personnel records."
+    },
+    {
+      "key": "representative",
+      "label": "Representative",
+      "localLabel": "Pełnomocnik",
+      "type": "party_reference",
+      "required": false,
+      "aliases": [
+        "representative",
+        "pelnomocnik",
+        "pełnomocnik",
+        "attorney",
+        "counsel"
+      ],
+      "mappingStandard": "Store the representative linked to the represented party when that relationship is known."
+    },
+    {
+      "key": "matter_type",
+      "label": "Matter type",
+      "localLabel": "Rodzaj sprawy",
+      "type": "enum",
+      "required": true,
+      "allowedValues": [
+        "civil",
+        "commercial",
+        "criminal",
+        "administrative",
+        "labor",
+        "family",
+        "land_and_mortgage_register",
+        "enforcement",
+        "appeal",
+        "other"
+      ],
+      "aliases": [
+        "matter_type",
+        "case_type",
+        "rodzaj_sprawy",
+        "typ_sprawy"
+      ],
+      "mappingStandard": "Map source-specific matter labels to the closest allowed value and keep the original source label in source_matter_type when available."
+    },
+    {
+      "key": "procedural_stage",
+      "label": "Procedural stage",
+      "localLabel": "Etap postępowania",
+      "type": "enum",
+      "required": false,
+      "allowedValues": [
+        "pre_filing",
+        "filed",
+        "service_pending",
+        "evidence",
+        "hearing_scheduled",
+        "judgment_pending",
+        "judgment_issued",
+        "appeal",
+        "enforcement",
+        "closed",
+        "unknown"
+      ],
+      "aliases": [
+        "stage",
+        "procedural_stage",
+        "etap",
+        "etap_postepowania",
+        "etap_postępowania"
+      ],
+      "mappingStandard": "Normalize workflow state to the allowed procedural stage while retaining source status text in source_status."
+    },
+    {
+      "key": "important_dates",
+      "label": "Important dates",
+      "localLabel": "Ważne daty",
+      "type": "date_event_list",
+      "required": false,
+      "aliases": [
+        "important_dates",
+        "wazne_daty",
+        "ważne_daty",
+        "events"
+      ],
+      "mappingStandard": "Use ISO-8601 dates and include an event type, source, and source label for each date."
+    },
+    {
+      "key": "deadlines",
+      "label": "Deadlines",
+      "localLabel": "Terminy",
+      "type": "deadline_list",
+      "required": false,
+      "aliases": [
+        "deadlines",
+        "terminy",
+        "due_dates"
+      ],
+      "mappingStandard": "Store deadline date, calculation basis, responsible owner, status, and originating document or portal event."
+    },
+    {
+      "key": "source_system",
+      "label": "Source system",
+      "localLabel": "System źródłowy",
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "source",
+        "source_system",
+        "system_zrodlowy",
+        "system_źródłowy"
+      ],
+      "mappingStandard": "Identify the upstream system, portal, document pipeline, or legacy case-management source for traceability."
+    },
+    {
+      "key": "portal_informacyjny_reference",
+      "label": "Portal Informacyjny reference",
+      "localLabel": "Referencja Portal Informacyjny",
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "portal_informacyjny",
+        "portal_informacyjny_reference",
+        "pi_reference",
+        "portal_reference"
+      ],
+      "mappingStandard": "Capture the Portal Informacyjny reference or event identifier without storing credentials or session data."
+    },
+    {
+      "key": "document_source",
+      "label": "Document source",
+      "localLabel": "Źródło dokumentu",
+      "type": "enum",
+      "required": false,
+      "allowedValues": [
+        "portal_informacyjny",
+        "e_delivery",
+        "email",
+        "scan",
+        "manual_upload",
+        "court_service",
+        "legacy_system",
+        "other"
+      ],
+      "aliases": [
+        "document_source",
+        "zrodlo_dokumentu",
+        "źródło_dokumentu"
+      ],
+      "mappingStandard": "Normalize the channel where the document was obtained and keep original source notes separately when needed."
+    },
+    {
+      "key": "delivery_date",
+      "label": "Delivery date",
+      "localLabel": "Data doręczenia",
+      "type": "date",
+      "required": false,
+      "aliases": [
+        "delivery_date",
+        "date_served",
+        "data_doreczenia",
+        "data_doręczenia"
+      ],
+      "mappingStandard": "Use the legally relevant service or delivery date in ISO-8601 format; do not substitute upload/import date unless explicitly marked as source_import_date."
+    },
+    {
+      "key": "response_deadline",
+      "label": "Response deadline",
+      "localLabel": "Termin odpowiedzi",
+      "type": "deadline",
+      "required": false,
+      "aliases": [
+        "response_deadline",
+        "termin_odpowiedzi",
+        "reply_due_date"
+      ],
+      "mappingStandard": "Record the response deadline with calculation basis and originating delivery event or document reference."
+    }
+  ],
+  "mappingRules": {
+    "dateFormat": "ISO-8601 full date (YYYY-MM-DD) unless source provides a date-time that must be preserved separately.",
+    "sourcePreservation": "Keep source labels and raw source identifiers in source metadata fields when normalizing to enums or canonical field keys.",
+    "partySeparation": "Client, opposing party, representative, court, and court staff must remain separate entities or references.",
+    "deadlineTraceability": "Every computed or imported deadline should reference its source document, source event, delivery date, or calculation basis when available.",
+    "privacyBoundary": "Do not store Portal Informacyjny credentials, session cookies, access tokens, or personal identity numbers in mapping metadata."
+  },
+  "_packLoader": {
+    "scan": false,
+    "reason": "Legal-PL skeleton artifact; validated by readiness gate and contract tests, not imported as runtime pack entity."
+  }
+}

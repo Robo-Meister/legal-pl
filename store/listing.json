@@ -1,0 +1,50 @@
+{
+  "slug": "legal-pl",
+  "name": "Legal-PL Law Office Package",
+  "type": "bundle",
+  "countryCode": "PL",
+  "solutionTags": [
+    "solution:legal-pl"
+  ],
+  "categories": [
+    "legal",
+    "polish-law",
+    "law-office",
+    "matter-management"
+  ],
+  "tags": [
+    "legal",
+    "polish-law",
+    "law-office",
+    "matter-management"
+  ],
+  "shortDescription": "Initial installable package skeleton for Polish law office workflows and matter-management foundations.",
+  "longDescription": "Legal-PL is a clean Robo Store package foundation for future Polish law office workflows. This skeleton declares metadata, categories, required modules, optional modules, and installable package files only; it does not implement business logic yet.",
+  "includedControls": [
+    "package_metadata",
+    "module_dependency_declaration",
+    "store_listing_foundation",
+    "install_manifest_foundation"
+  ],
+  "requires": [
+    "Legal",
+    "Documents",
+    "Calendar",
+    "BPM",
+    "CRM",
+    "Communication",
+    "AI"
+  ],
+  "optionalDependencies": [
+    "Finance",
+    "Store",
+    "Risk",
+    "OCR",
+    "E-signature"
+  ],
+  "maturity": "skeleton",
+  "_packLoader": {
+    "scan": false,
+    "reason": "Legal-PL skeleton artifact; validated by readiness gate and contract tests, not imported as runtime pack entity."
+  }
+}

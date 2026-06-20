@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robo-connector.local/schemas/legal-pl/saos-normalized-result.schema.json",
+  "title": "Legal-PL SAOS Normalized Judgment Result",
+  "description": "Normalized SAOS case-law search/detail result that can be stored as a Legal-PL legal reference and linked to a Legal Case, Document, or Regulation.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "type": "string",
+      "const": "SAOS"
+    },
+    "judgmentId": {
+      "type": "string"
+    },
+    "caseNumber": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "courtType": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "courtName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "judgmentDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourceUrl": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "sourceExternalId": {
+      "type": "string"
+    },
+    "legalReferenceId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "linkedEntity": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "legal_case",
+            "document",
+            "regulation"
+          ]
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "source",
+    "judgmentId",
+    "sourceExternalId"
+  ],
+  "_packLoader": {
+    "scan": false,
+    "reason": "Legal-PL skeleton artifact; validated by readiness gate and contract tests, not imported as runtime pack entity."
+  }
+}
